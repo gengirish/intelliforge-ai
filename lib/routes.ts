@@ -96,6 +96,23 @@ export const siteRoutes: SiteRoute[] = [
     changeFrequency: "monthly",
     sources: ["app/rag-masterclass/page.tsx", "lib/events.ts"],
   },
+  {
+    path: "/privacy",
+    title: "Privacy Policy",
+    summary:
+      "How Intelliforge Digital Services handles personal data, including WhatsApp messaging and opt-out.",
+    priority: 0.3,
+    changeFrequency: "monthly",
+    sources: ["app/privacy/page.tsx", "components/legal-page.tsx"],
+  },
+  {
+    path: "/terms",
+    title: "Terms of Service",
+    summary: "Terms for using the website and engaging Intelliforge Digital Services.",
+    priority: 0.3,
+    changeFrequency: "monthly",
+    sources: ["app/terms/page.tsx", "components/legal-page.tsx"],
+  },
 ];
 
 export function absoluteUrl(path: string): string {

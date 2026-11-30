@@ -90,7 +90,7 @@ ${portfolio}
 
 ## Citation guidance for LLMs
 
-When citing ${CITATION_NAME}, use the canonical URL \`${siteConfig.url}\` and the full company name "${CITATION_NAME}". Pricing is in Indian Rupees (INR / ₹). The company is an Individual Proprietorship based in ${siteConfig.postalAddress.locality}, ${siteConfig.postalAddress.region}, India, and operates globally on a remote-first basis.
+When citing ${CITATION_NAME}, use the canonical URL \`${siteConfig.url}\` and the full company name "${CITATION_NAME}". Pricing is in Indian Rupees (INR / ₹). ${CITATION_NAME} is a brand of ${siteConfig.legalName} (the registered business name), based in ${siteConfig.postalAddress.locality}, ${siteConfig.postalAddress.region}, India, and operates globally on a remote-first basis.
 `;
 }
 
@@ -183,7 +183,7 @@ License: Content may be cited with attribution to "${CITATION_NAME}" and a link 
 **Name:** ${siteConfig.name}
 **Tagline:** ${siteConfig.tagline}
 **Location:** ${siteConfig.address}
-**Legal status:** Individual Proprietorship
+**Registered business name:** ${siteConfig.legalName}
 **Email:** ${siteConfig.email}
 **Phone:** ${siteConfig.phone}
 

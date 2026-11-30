@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { baseOpenGraph } from "@/lib/seo";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
     "Explore IntelliForge AI's 5-level AI service framework — from prompt engineering and workflow automation to AI agents and full application development.",
   alternates: { canonical: "/services" },
   openGraph: {
+    ...baseOpenGraph,
     title: "Services | IntelliForge AI",
     description:
       "5-level AI service framework: Foundations, Workflow Automation, Creative Studio, Agent Development, and full AI App Development.",

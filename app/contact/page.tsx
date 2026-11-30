@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { baseOpenGraph } from "@/lib/seo";
 import {
   Mail,
   Phone,
@@ -7,6 +8,7 @@ import {
   Clock,
   CalendarCheck,
   Zap,
+  Building2,
 } from "lucide-react";
 import { ContactPageForm } from "@/components/contact-page-form";
 import { BookCallLink, CONTACT_FORM_ID } from "@/components/book-call-link";
@@ -20,6 +22,7 @@ export const metadata: Metadata = {
     "Get in touch with IntelliForge AI. Book a free AI strategy call, chat on WhatsApp, or send us a message. We respond within 30 minutes.",
   alternates: { canonical: "/contact" },
   openGraph: {
+    ...baseOpenGraph,
     title: "Contact | IntelliForge AI",
     description:
       "Book a free AI strategy call or send a project inquiry. We respond within 30 minutes.",
@@ -116,14 +119,32 @@ export default function ContactPage() {
                 <h4 className="mb-4 font-bold text-heading">Contact Information</h4>
                 <div className="space-y-4">
                   <div className="flex items-start gap-3">
+                    <Building2 className="mt-0.5 h-5 w-5 shrink-0 text-cyan" />
+                    <div>
+                      <p className="text-sm font-medium text-body">Business</p>
+                      <p
+                        className="text-sm text-muted"
+                        data-testid="contact-legal-name"
+                      >
+                        {siteConfig.legalName}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
                     <Mail className="mt-0.5 h-5 w-5 shrink-0 text-cyan" />
                     <div>
                       <p className="text-sm font-medium text-body">Email</p>
                       <a
                         href={`mailto:${siteConfig.email}`}
-                        className="text-sm text-muted hover:text-cyan"
+                        className="block text-sm text-muted hover:text-cyan"
                       >
                         {siteConfig.email}
+                      </a>
+                      <a
+                        href={`mailto:${siteConfig.founderEmail}`}
+                        className="block text-sm text-muted hover:text-cyan"
+                      >
+                        {siteConfig.founderEmail}
                       </a>
                     </div>
                   </div>
@@ -132,10 +153,28 @@ export default function ContactPage() {
                     <div>
                       <p className="text-sm font-medium text-body">Phone</p>
                       <a
-                        href={`tel:${siteConfig.phone}`}
+                        href={`tel:${siteConfig.phoneE164}`}
                         className="text-sm text-muted hover:text-cyan"
                       >
                         {siteConfig.phone}
+                      </a>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <MessageCircle className="mt-0.5 h-5 w-5 shrink-0 text-cyan" />
+                    <div>
+                      <p className="text-sm font-medium text-body">WhatsApp</p>
+                      {/* Deliberately the fixed business number, not the
+                          NEXT_PUBLIC_WHATSAPP_NUMBER override: the label below
+                          names this exact number for WhatsApp display-name review. */}
+                      <a
+                        href={`https://wa.me/${siteConfig.whatsapp}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm text-muted hover:text-cyan"
+                        data-testid="contact-whatsapp-link"
+                      >
+                        {`WhatsApp: ${siteConfig.phone} (${siteConfig.legalName})`}
                       </a>
                     </div>
                   </div>

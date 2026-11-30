@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { baseOpenGraph } from "@/lib/seo";
 import { Shield, Zap, Target, BarChart3 } from "lucide-react";
 import { SectionHeading } from "@/components/section-heading";
 import { AnimateOnScroll } from "@/components/animate-on-scroll";
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     "Get a free AI readiness report for your company. Discover automation opportunities, identify the right AI tools, and get a personalized roadmap.",
   alternates: { canonical: "/ai-audit" },
   openGraph: {
+    ...baseOpenGraph,
     title: "Free AI Audit | IntelliForge AI",
     description:
       "Free AI readiness report — automation opportunities, tooling recommendations, and a personalized roadmap.",

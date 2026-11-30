@@ -1,5 +1,15 @@
 export const siteConfig = {
+  /** Brand / wordmark. Keep for titles, logos and marketing copy. */
   name: "IntelliForge AI",
+  /**
+   * Registered business name, character for character. It must match the
+   * Meta-verified business and the WhatsApp Business display name, so it
+   * appears verbatim in the footer, About, Contact, legal pages, OG site_name
+   * and the Organization JSON-LD. Do not restyle it as "IntelliForge".
+   */
+  legalName: "Intelliforge Digital Services",
+  /** Short locality line shown under the copyright notice. */
+  locality: "Kondapur, Hyderabad, Telangana, India",
   tagline: "AI Agent Development & Automation Company",
   description:
     "IntelliForge AI is a Hyderabad-based AI agent development and workflow automation company — from prompt engineering to full AI app development. Aligned with the Bharat AI Mission.",
@@ -15,6 +25,9 @@ export const siteConfig = {
   founderEmail: "founder@intelliforge.tech",
   supportEmail: "support@intelliforge.tech",
   phone: "+91 85559 60837",
+  /** E.164 form of `phone`, for tel: links and JSON-LD. */
+  phoneE164: "+918555960837",
+  /** wa.me form of `phone` (E.164 without the +). */
   whatsapp: "918555960837",
   address:
     "Vamsiram's Jyothi Granules, Tower-2, Kondapur Main Road, Opp. Chirec School, Laxmi Nagar, Kondapur, Hyderabad, Telangana 500084",
