@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { baseOpenGraph } from "@/lib/seo";
 import {
   Plus_Jakarta_Sans,
   Source_Sans_3,
@@ -50,7 +51,7 @@ export const metadata: Metadata = {
     template: "%s | IntelliForge AI",
   },
   description:
-    "IntelliForge AI is a Hyderabad-based AI agent development and workflow automation company. From prompt engineering and RAG pipelines to autonomous agents and full AI app development. Aligned with the Bharat AI Mission.",
+    "IntelliForge AI, operated by Intelliforge Digital Services, is a Hyderabad-based AI agent development and workflow automation company. From prompt engineering and RAG pipelines to autonomous agents and full AI app development. Aligned with the Bharat AI Mission.",
   keywords: [
     "AI automation services India",
     "AI agent development company",
@@ -66,16 +67,14 @@ export const metadata: Metadata = {
     "Bharat AI Mission",
     "IntelliForge AI",
   ],
-  authors: [{ name: "IntelliForge AI" }],
+  authors: [{ name: "Intelliforge Digital Services" }],
   openGraph: {
     title:
       "IntelliForge AI — AI Agent Development & Workflow Automation Company",
     description:
       "We build AI agents, automate workflows, and ship AI apps — in weeks, not months. Hyderabad-based, serving clients worldwide.",
     url: "https://www.intelliforge.tech",
-    siteName: "IntelliForge AI",
-    locale: "en_IN",
-    type: "website",
+    ...baseOpenGraph,
   },
   twitter: {
     card: "summary_large_image",

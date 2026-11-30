@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { baseOpenGraph } from "@/lib/seo";
 import { ArrowRight } from "lucide-react";
 import { SectionHeading } from "@/components/section-heading";
 import { PortfolioGrid } from "@/components/portfolio-grid";
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
     "Production AI products built and shipped by IntelliForge AI — multi-agent research systems, RAG platforms, compliance tooling, and full-stack AI apps, each with a live URL you can open.",
   alternates: { canonical: "/portfolio" },
   openGraph: {
+    ...baseOpenGraph,
     title: "Portfolio | IntelliForge AI",
     description:
       "Production AI products built by IntelliForge AI — every one with a live URL you can open.",

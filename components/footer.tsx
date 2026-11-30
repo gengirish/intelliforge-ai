@@ -122,7 +122,7 @@ export function Footer() {
               <li className="flex items-start gap-2">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-cyan" />
                 <a
-                  href="tel:+918555960837"
+                  href={`tel:${siteConfig.phoneE164}`}
                   className="text-sm text-muted transition-colors hover:text-cyan"
                 >
                   {siteConfig.phone}
@@ -156,11 +156,29 @@ export function Footer() {
 
         <div className="mt-12 border-t border-border pt-8 text-center">
           <p className="text-sm text-subtle">
-            &copy; {new Date().getFullYear()} IntelliForge AI. All rights reserved.
-            Individual Proprietorship — Hyderabad, Telangana, India.
+            &copy; {new Date().getFullYear()} {siteConfig.legalName}. All rights
+            reserved.
           </p>
+          <p className="mt-1 text-sm text-subtle">{siteConfig.locality}</p>
           <p className="mt-2 text-sm text-subtle">
             Founded by {siteConfig.founder}.
+          </p>
+          <p className="mt-4 flex items-center justify-center gap-4 text-sm">
+            <Link
+              href="/privacy"
+              className="text-muted transition-colors hover:text-cyan"
+            >
+              Privacy Policy
+            </Link>
+            <span aria-hidden="true" className="text-subtle">
+              ·
+            </span>
+            <Link
+              href="/terms"
+              className="text-muted transition-colors hover:text-cyan"
+            >
+              Terms of Service
+            </Link>
           </p>
         </div>
       </div>

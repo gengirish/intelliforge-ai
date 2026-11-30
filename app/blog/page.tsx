@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { baseOpenGraph } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, Clock, Tag } from "lucide-react";
 import { SectionHeading } from "@/components/section-heading";
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
   // route back to lib/routes.ts) when real posts ship.
   robots: { index: false, follow: true },
   openGraph: {
+    ...baseOpenGraph,
     title: "Blog | IntelliForge AI",
     description:
       "Insights on AI agents, workflow automation, RAG, prompt engineering, and the 5-level AI framework.",

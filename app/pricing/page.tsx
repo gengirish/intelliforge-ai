@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { baseOpenGraph } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, HelpCircle } from "lucide-react";
 import { PricingCard } from "@/components/pricing-card";
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
     "Transparent pricing for IntelliForge AI's 5-level AI services. From starter packages to enterprise engagements — find the right plan for your business.",
   alternates: { canonical: "/pricing" },
   openGraph: {
+    ...baseOpenGraph,
     title: "Pricing | IntelliForge AI",
     description:
       "Transparent INR pricing across all 5 AI service levels. Starting from ₹25,000.",

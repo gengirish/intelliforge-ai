@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { baseOpenGraph } from "@/lib/seo";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { SectionHeading } from "@/components/section-heading";
 import { AnimateOnScroll } from "@/components/animate-on-scroll";
 import { MissionBadge } from "@/components/mission-badge";
 import { CaseStudyCard } from "@/components/case-study-card";
 import { StatBar } from "@/components/stat-bar";
-import { caseStudies, originStory } from "@/lib/constants";
+import { caseStudies, originStory, siteConfig } from "@/lib/constants";
 import { BookCallLink } from "@/components/book-call-link";
 
 export const metadata: Metadata = {
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
     "Learn about IntelliForge AI — a Hyderabad-based AI agency making AI accessible to businesses of every size, aligned with India's Bharat AI Mission.",
   alternates: { canonical: "/about" },
   openGraph: {
+    ...baseOpenGraph,
     title: "About | IntelliForge AI",
     description:
       "A Hyderabad-based AI agency making AI accessible to businesses of every size — aligned with India's Bharat AI Mission.",
@@ -42,6 +44,11 @@ export default function AboutPage() {
                 <span className="gradient-text">Indian Business</span>
               </h3>
               <div className="mt-6 space-y-4 text-muted">
+                <p data-testid="about-legal-name">
+                  <strong className="text-heading">{siteConfig.legalName}</strong>{" "}
+                  is the business behind IntelliForge and every IntelliForge
+                  product, based in {siteConfig.locality}.
+                </p>
                 <p>
                   IntelliForge AI was born from a simple observation: while big tech companies
                   race ahead with AI, millions of businesses in India are left behind — not

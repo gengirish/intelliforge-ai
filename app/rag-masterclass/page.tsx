@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { baseOpenGraph } from "@/lib/seo";
 import {
   ArrowRight,
   BookOpen,
@@ -26,6 +27,7 @@ export const metadata: Metadata = {
     "Enroll in IntelliForge AI's RAG Systems & Architecture Masterclass — 3-hour live session on July 11, 2026. ₹299 · recording included · pipeline, patterns & enterprise architecture.",
   alternates: { canonical: "/rag-masterclass" },
   openGraph: {
+    ...baseOpenGraph,
     title: "RAG Systems & Architecture Masterclass | IntelliForge AI",
     description:
       "3-hour live masterclass on RAG pipelines, architectural patterns, and enterprise reference architecture. July 11, 2026 · 5–8 PM IST · ₹299.",
