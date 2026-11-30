@@ -23,7 +23,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "Who owns what you build?",
-    a: "You do. The code, prompts and workflows we build for you are yours in full, and there's no lock-in to IntelliForge.",
+    a: "You do. Once the work is paid for, the code, prompts and workflows we build for you are yours in full, and there's no lock-in to IntelliForge.",
     home: true,
   },
   {

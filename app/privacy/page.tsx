@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { baseOpenGraph } from "@/lib/seo";
 import Link from "next/link";
-import { Confirm, LegalPage, LegalSection } from "@/components/legal-page";
+import { LegalPage, LegalSection } from "@/components/legal-page";
 import { siteConfig } from "@/lib/constants";
 
 export const metadata: Metadata = {
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 const LAST_UPDATED = "30/11/2026";
 
 export default function PrivacyPage() {
-  const { legalName, email, phone, address, whatsapp } = siteConfig;
+  const { legalName, email, founderEmail, phone, address, whatsapp } = siteConfig;
 
   return (
     <LegalPage label="Legal" title="Privacy Policy" lastUpdated={LAST_UPDATED}>
@@ -33,12 +33,8 @@ export default function PrivacyPage() {
         <p>
           {legalName} is the data controller (the &ldquo;Data Fiduciary&rdquo;
           under India&rsquo;s Digital Personal Data Protection Act, 2023) for
-          the personal data described in this policy. This policy covers{" "}
-          <Confirm>
-            intelliforge.tech only, or also the IntelliForge product sites on
-            *.intelliforge.tech
-          </Confirm>
-          .
+          the personal data described in this policy. This policy covers this
+          website and any IntelliForge product or site that links to it.
         </p>
       </LegalSection>
 
@@ -57,8 +53,8 @@ export default function PrivacyPage() {
           <li>
             <strong>Booking confirmation calls:</strong> when you book a call
             and give a phone number, an automated voice agent may call that
-            number to confirm the booking.{" "}
-            <Confirm>whether these calls are recorded or transcribed</Confirm>
+            number to confirm the booking. These calls may be recorded and
+            transcribed by our voice provider for that purpose.
           </li>
           <li>
             <strong>WhatsApp:</strong> your WhatsApp phone number, profile name
@@ -139,11 +135,8 @@ export default function PrivacyPage() {
             <strong>When we message you:</strong> only after you message us
             first or opt in (for example through our website or when booking a
             call). Messages are replies to your enquiry, booking confirmations
-            and reminders, and service updates.{" "}
-            <Confirm>
-              whether you will also send promotional messages, and if so, how
-              users opt in to them
-            </Confirm>
+            and reminders, and service updates. We do not send promotional
+            messages on WhatsApp.
           </li>
           <li>
             <strong>Opting out:</strong> reply <strong>STOP</strong> at any time
@@ -161,10 +154,19 @@ export default function PrivacyPage() {
       <LegalSection id="retention" title="6. How long we keep it">
         <p>
           We keep personal data only as long as we need it for the purposes
-          above: <Confirm>retention period for enquiries, bookings and WhatsApp chats (for example, 24 months after the last contact)</Confirm>
-          . Records we must keep for tax or accounting are kept for the period
-          the law requires.
+          above:
         </p>
+        <ul>
+          <li>
+            Enquiries, bookings and WhatsApp chats: 24 months after your last
+            contact with us.
+          </li>
+          <li>Booking confirmation call recordings: up to 90 days.</li>
+          <li>Analytics data: as set in our analytics tools.</li>
+          <li>
+            Invoices and tax records: for the period the law requires.
+          </li>
+        </ul>
       </LegalSection>
 
       <LegalSection id="rights" title="7. Your rights">
@@ -175,15 +177,14 @@ export default function PrivacyPage() {
           To make a request or raise a grievance, contact:
         </p>
         <p>
-          <Confirm>
-            name or role of the person handling privacy requests and
-            grievances, and the email they use (for example {email})
-          </Confirm>
+          <strong>Grievance Officer</strong>, {legalName}
+          <br />
+          Email: <a href={`mailto:${founderEmail}`}>{founderEmail}</a>
         </p>
         <p>
-          We aim to respond within{" "}
-          <Confirm>response time, for example 30 days</Confirm>. If you are not
-          satisfied, you may complain to the Data Protection Board of India.
+          We acknowledge requests within 7 days and resolve them within 30
+          days. If you are not satisfied, you may complain to the Data
+          Protection Board of India.
         </p>
       </LegalSection>
 

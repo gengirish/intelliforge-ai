@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { baseOpenGraph } from "@/lib/seo";
 import Link from "next/link";
-import { Confirm, LegalPage, LegalSection } from "@/components/legal-page";
+import { LegalPage, LegalSection } from "@/components/legal-page";
 import { siteConfig } from "@/lib/constants";
 
 export const metadata: Metadata = {
@@ -58,10 +58,11 @@ export default function TermsPage() {
           wins.
         </p>
         <p>
-          Ownership of what we build for you is set out in that agreement. Our
-          standard position is that the code, prompts and workflows we build
-          for you are yours in full.{" "}
-          <Confirm>whether ownership passes on delivery or on full payment</Confirm>
+          Unless that agreement says otherwise, the code, prompts and
+          workflows we build for you become yours in full once that work is
+          paid for in full. Our pre-existing tools, templates and open-source
+          components keep their own licences, and you receive a permanent
+          licence to use them as part of what we deliver.
         </p>
         <p>
           LLM API, cloud and third-party tooling costs are separate and are
@@ -73,13 +74,22 @@ export default function TermsPage() {
       <LegalSection id="events" title="4. Events and paid sessions">
         <p>
           Paid events such as masterclasses are subject to the details on the
-          event page. Refunds and cancellations:{" "}
-          <Confirm>
-            refund and cancellation policy for paid events (for example, full
-            refund if cancelled 48 hours before the session, none after)
-          </Confirm>
-          .
+          event page. Refunds and cancellations:
         </p>
+        <ul>
+          <li>
+            Cancel at least 24 hours before the session for a full refund. No
+            refund is given after that.
+          </li>
+          <li>
+            If we cancel or reschedule the session and you cannot attend, you
+            get a full refund.
+          </li>
+          <li>
+            Refunds go back to the original payment method within 7 working
+            days.
+          </li>
+        </ul>
       </LegalSection>
 
       <LegalSection id="communications" title="5. Email, calls and WhatsApp">
@@ -108,19 +118,16 @@ export default function TermsPage() {
         <p>
           The website is provided &ldquo;as is&rdquo;. To the extent the law
           allows, we are not liable for indirect or consequential loss arising
-          from your use of the website.{" "}
-          <Confirm>
-            any cap on liability you want to state here (for engagements this
-            is usually set in the client agreement)
-          </Confirm>
+          from your use of the website. Our total liability to you for any
+          claim is limited to the amount you paid us in the 12 months before
+          the claim, unless your client agreement sets a different limit.
         </p>
       </LegalSection>
 
       <LegalSection id="law" title="8. Governing law">
         <p>
           These terms are governed by the laws of India. Disputes are subject
-          to the courts at{" "}
-          <Confirm>jurisdiction, for example Hyderabad, Telangana</Confirm>.
+          to the exclusive jurisdiction of the courts at Hyderabad, Telangana.
         </p>
       </LegalSection>
 
