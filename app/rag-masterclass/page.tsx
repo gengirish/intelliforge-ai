@@ -68,12 +68,14 @@ export default function RagMasterClassPage() {
     },
     organizer: {
       "@type": "Organization",
-      name: siteConfig.name,
+      name: siteConfig.legalName,
       url: siteConfig.url,
     },
+    // The business, not a person: no personal name in structured data.
     performer: {
-      "@type": "Person",
-      name: ragMasterClass.host,
+      "@type": "Organization",
+      name: siteConfig.legalName,
+      url: siteConfig.url,
     },
     offers: {
       "@type": "Offer",

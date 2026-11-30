@@ -14,7 +14,6 @@ export const siteConfig = {
   description:
     "IntelliForge AI is a Hyderabad-based AI agent development and workflow automation company — from prompt engineering to full AI app development. Aligned with the Bharat AI Mission.",
   url: "https://www.intelliforge.tech",
-  founder: "Girish Hiremath",
   /**
    * Public-facing addresses only. Never put a personal inbox in siteConfig —
    * client components import it, so it ships in the browser bundle, renders in

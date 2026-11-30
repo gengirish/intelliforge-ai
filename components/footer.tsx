@@ -160,9 +160,6 @@ export function Footer() {
             reserved.
           </p>
           <p className="mt-1 text-sm text-subtle">{siteConfig.locality}</p>
-          <p className="mt-2 text-sm text-subtle">
-            Founded by {siteConfig.founder}.
-          </p>
           <p className="mt-4 flex items-center justify-center gap-4 text-sm">
             <Link
               href="/privacy"
