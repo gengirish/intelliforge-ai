@@ -33,7 +33,7 @@ export const ragMasterClass: MasterClassEvent = {
   startAt: new Date("2026-07-11T17:00:00+05:30"),
   endAt: new Date("2026-07-11T20:00:00+05:30"),
   timezoneLabel: "IST",
-  host: "Girish Hiremath",
+  host: "IntelliForge",
   price: "₹299",
   priceAmount: 299,
   courseUrl:

@@ -88,6 +88,7 @@ const PORTFOLIO_META: PortfolioMeta[] = [
   },
   {
     vercelSlug: "interview-with-giri",
+    urlOverride: "https://vettd-app.com",
     title: "Vettd",
     description:
       "AI hiring intelligence OS — 45-minute structured interviews, scored reports, integrity monitoring, and free candidate practice.",

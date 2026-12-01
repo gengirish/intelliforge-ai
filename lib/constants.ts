@@ -355,7 +355,7 @@ export const aiDigitalProfile: ProductizedService = {
     "Freelancers who need a portfolio fast",
     "Anyone who wants their resume to talk back",
   ],
-  demoUrl: "https://girish-hiremath-profile.vercel.app",
+  demoUrl: "https://founder.intelliforge.tech",
 };
 
 export type CaseStudy = {
@@ -395,7 +395,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     tech: ["Next.js", "RAG", "Vercel AI SDK", "Vercel"],
     productUsed: "AI Digital Profile",
-    productUrl: "https://girish-hiremath-profile.vercel.app",
+    productUrl: "https://founder.intelliforge.tech",
     timeline: "2 days",
   },
 ];
