@@ -2,7 +2,7 @@ import { test, expect, type APIRequestContext, type Page } from "@playwright/tes
 import fs from "node:fs";
 import path from "node:path";
 import { caseStudies, navLinks } from "../lib/constants";
-import { portfolioProjects } from "../lib/portfolio";
+import { inDevelopmentProjects, portfolioProjects } from "../lib/portfolio";
 
 const BASE_URL =
   process.env.PLAYWRIGHT_BASE_URL ?? "https://www.intelliforge.tech";
@@ -96,6 +96,7 @@ test("full link audit — portfolio, crawl, and Vettd", async ({ page, request }
   const portfolioUrls = [
     ...new Set([
       ...portfolioProjects.map((p) => p.url),
+      ...inDevelopmentProjects.map((p) => p.url),
       ...caseStudies.map((c) => c.productUrl),
       "https://vettd-app.com/",
     ]),

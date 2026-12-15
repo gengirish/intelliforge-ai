@@ -11,7 +11,6 @@ import type { PortfolioProject } from "./constants";
 export const FEATURED_VERCEL_SLUGS = [
   "multi-agent-deep-research",
   "complianceforge",
-  "ai-native-agency",
   "interview-with-giri",
   "training-feedback",
   "campaignforge-ai",
@@ -44,7 +43,23 @@ type PortfolioMeta = Omit<PortfolioProject, "url"> & {
   urlOverride?: string;
 };
 
-/** Curated copy + levels; URLs come from Vercel production deploys */
+/**
+ * Curated copy + levels; URLs come from Vercel production deploys.
+ *
+ * Deliberately NOT listed (portfolio audit, 14 Dec 2026), so don't re-add them:
+ *   ai-native-agency (AgencyOS): demo UI, being merged into CampaignForge
+ *   ai-financial-analyst: sign-up template only, sunset in favour of Quorum
+ *   markdown-to-pdf (IntelliForge Certs): internal tool, merged into CertForge
+ *   masterclass-first-agent: one demo chat, now a lab inside the AI Bootcamp
+ *   hridlink: private rural telemedicine pilot, not an HR product
+ *   linkedin-post-generator: internal tool, linked from IntelliForge Learning
+ *   gaas: a consulting page, not a product; linked from founder.intelliforge.tech
+ *   buildwithaigiri (MVPLabs): a free programme, shown as a CTA on /portfolio
+ *
+ * An entry with `status` is shown under "In development" with that badge, not
+ * in the live grid. "Live" means: own domain, core flow works without demo
+ * data, sign-up, pricing or an explicit free tier, and at least one real user.
+ */
 const PORTFOLIO_META: PortfolioMeta[] = [
   {
     vercelSlug: "eventsforge",
@@ -69,22 +84,14 @@ const PORTFOLIO_META: PortfolioMeta[] = [
     featured: true,
   },
   {
-    vercelSlug: "markdown-to-pdf",
-    title: "IntelliForge Certs",
-    description:
-      "Markdown editor with live preview and server-side PDF generation for certificates and professional documents.",
-    tags: ["React", "PDF", "Documents", "Full Stack"],
-    levels: [5],
-    icon: "FileText",
-  },
-  {
     vercelSlug: "movemore",
     title: "MoveMore",
     description:
-      "AI-powered wellness platform helping users build healthier movement routines with a conversion-first UX.",
-    tags: ["Wellness", "AI App", "Next.js"],
+      "Sports booking for Hyderabad — book courts, join pickup games, and enter tournaments in one place.",
+    tagline: "Book a court, find a game, join a tournament.",
+    tags: ["Sports", "Bookings", "Community", "Hyderabad"],
     levels: [5],
-    icon: "Zap",
+    icon: "Activity",
   },
   {
     vercelSlug: "interview-with-giri",
@@ -122,9 +129,9 @@ const PORTFOLIO_META: PortfolioMeta[] = [
     vercelSlug: "complianceforge",
     title: "ComplianceForge AI",
     description:
-      "AI compliance and governance — automates policy reviews, risk assessments, and audit trails for regulated industries.",
-    tagline: "Automate policy reviews, risk assessments, and audit trails.",
-    tags: ["Compliance", "GRC", "AI Agents", "Enterprise"],
+      "EU AI Act compliance for engineering teams — Annex IV evidence packs, GitHub scanning, MLflow ingestion and public trust pages, from €49 a month instead of a consultancy project.",
+    tagline: "Ship AI in Europe without the €200K consultancy.",
+    tags: ["EU AI Act", "Compliance", "MLOps", "Developer Tools"],
     levels: [4, 5],
     icon: "ShieldCheck",
     featured: true,
@@ -137,33 +144,25 @@ const PORTFOLIO_META: PortfolioMeta[] = [
     tags: ["PDF", "Document AI", "OCR", "SaaS"],
     levels: [2, 5],
     icon: "FilePlus",
-  },
-  {
-    vercelSlug: "ai-native-agency",
-    title: "AgencyOS",
-    description:
-      "Operating system for AI-native agencies — clients, content pipelines, agents, and deliverables in one workspace.",
-    tagline: "One workspace for clients, content pipelines, and AI agents.",
-    tags: ["Agency", "Operations", "AI Workflows", "SaaS"],
-    levels: [3, 4, 5],
-    icon: "Briefcase",
-    featured: true,
+    status: "Beta",
   },
   {
     vercelSlug: "interviewcopilot",
     title: "InfinityHire",
     description:
-      "AI interview copilot — structured plans, real-time scoring, and decision-ready scorecards for hiring teams.",
-    tags: ["HR Tech", "Interview AI", "Hiring"],
+      "AI interview prep for engineers, data scientists and PMs — practise role-specific questions by voice or text, get STAR-format answers tailored to your resume, and follow a 7-day prep plan with debrief scores.",
+    tagline: "Practise tech interviews with an AI that knows your role.",
+    tags: ["Interview Prep", "Careers", "Voice AI"],
     levels: [4, 5],
     icon: "Users",
   },
   {
     vercelSlug: "hrms-intelliforge",
-    title: "HRMS IntelliForge",
+    title: "Mentor Internship Platform",
     description:
-      "Lightweight HRMS for AI-first teams — records, leave, payroll insights, and AI-assisted performance reviews.",
-    tags: ["HRMS", "People Ops", "Enterprise"],
+      "Run mentor-led internship programmes in one auditable workspace — invite mentors, onboard interns, track attendance and weekly task logs, collect ratings, and process stipend payouts.",
+    tagline: "Run cohorts, track accountability, pay stipends.",
+    tags: ["Internships", "Cohorts", "L&D", "Full Stack"],
     levels: [5],
     icon: "Users",
   },
@@ -179,15 +178,6 @@ const PORTFOLIO_META: PortfolioMeta[] = [
     featured: true,
   },
   {
-    vercelSlug: "linkedin-post-generator",
-    title: "LinkedIn Post Generator",
-    description:
-      "Turn ideas, links, or transcripts into high-performing LinkedIn posts with hooks and your voice.",
-    tags: ["Content AI", "LinkedIn", "Copywriting"],
-    levels: [3, 5],
-    icon: "Linkedin",
-  },
-  {
     vercelSlug: "rlhf-annotation-studio",
     urlOverride: "https://rlhf-studio.intelliforge.tech",
     title: "RLHF Annotation Studio",
@@ -198,31 +188,24 @@ const PORTFOLIO_META: PortfolioMeta[] = [
     icon: "Database",
   },
   {
-    vercelSlug: "buildwithaigiri",
-    title: "MVPLabs",
-    description:
-      "Rapid AI MVP lab — describe features, ship micro-SaaS and AI products in days with vibe coding workflows.",
-    tags: ["MVP", "Micro-SaaS", "AI Apps"],
-    levels: [5],
-    icon: "Zap",
-  },
-  {
     vercelSlug: "aios-landing",
     title: "AIOS",
     description:
-      "AI operating system landing and product hub for IntelliForge's agent-native platform vision.",
-    tags: ["Platform", "AI Agents", "Landing"],
+      "Open-source agent harness and India-first hosted platform for building AI agent systems that plan, execute and verify their own work.",
+    tags: ["Platform", "AI Agents", "Open Source"],
     levels: [4, 5],
     icon: "Briefcase",
+    status: "Waitlist",
   },
   {
     vercelSlug: "citeforge",
     title: "CiteForge",
     description:
-      "AI citation and reference management for research writing with automated source verification.",
-    tags: ["Research", "Citations", "Academic AI"],
+      "Generative-engine optimisation for B2B teams — probes ChatGPT, Claude, Perplexity, Gemini and Grok daily to measure whether they cite your brand, then rewrites your pages to earn more citations.",
+    tagline: "Get cited by the AI engines people actually ask.",
+    tags: ["GEO", "AEO", "AI Search", "Marketing"],
     levels: [4, 5],
-    icon: "FileText",
+    icon: "Globe",
   },
   {
     vercelSlug: "job-hunt-forge",
@@ -234,15 +217,6 @@ const PORTFOLIO_META: PortfolioMeta[] = [
     icon: "Briefcase",
   },
   {
-    vercelSlug: "gaas",
-    title: "GaaS",
-    description:
-      "Generative AI as a Service platform for deploying and managing AI capabilities at scale.",
-    tags: ["Platform", "Generative AI", "Enterprise"],
-    levels: [4, 5],
-    icon: "Zap",
-  },
-  {
     vercelSlug: "ycworthy",
     title: "YC Worthy",
     description:
@@ -252,40 +226,25 @@ const PORTFOLIO_META: PortfolioMeta[] = [
     icon: "Zap",
   },
   {
-    vercelSlug: "hridlink",
-    title: "HRIDLink",
-    description:
-      "HR identity and employee lifecycle linking platform with AI-assisted onboarding workflows.",
-    tags: ["HR Tech", "Identity", "Onboarding"],
-    levels: [4, 5],
-    icon: "Users",
-  },
-  {
-    vercelSlug: "ai-financial-analyst",
-    title: "AI Financial Analyst",
-    description:
-      "AI copilot for financial modeling, earnings analysis, and investor-ready report generation.",
-    tags: ["Fintech", "Analytics", "Copilot"],
-    levels: [4, 5],
-    icon: "Building",
-  },
-  {
     vercelSlug: "remoteforge-web",
     title: "RemoteForge",
     description:
-      "Remote team operations hub with AI standups, async updates, and distributed workflow automation.",
-    tags: ["Remote Work", "Ops", "Automation"],
-    levels: [2, 4],
+      "AI training gig work from India — which platforms accept Indian applicants, what they pay, how to pass the assessment, and alerts when onboarding reopens.",
+    tagline: "Get approved on AI training platforms from India.",
+    tags: ["AI Gig Work", "Careers", "India"],
+    levels: [5],
     icon: "Users",
+    status: "Waitlist",
   },
   {
     vercelSlug: "awaazos",
-    urlOverride: "https://awaazos.intelliforge.tech",
-    title: "AwaazOS",
+    urlOverride: "https://awaazdo.store",
+    title: "AwaazDo",
     description:
-      "Voice-first AI platform for multilingual content creation and audio workflow automation.",
-    tags: ["Voice AI", "Audio", "Multilingual"],
-    levels: [3, 4],
+      "Orders and UPI billing for home businesses selling on Instagram and WhatsApp — say what you're making this week in English, Hindi or Kannada, and get a store link with an order-by cut-off, online payments that mark orders paid, and one orders board.",
+    tagline: "Take Instagram and WhatsApp orders without the chat chaos.",
+    tags: ["Commerce", "Voice AI", "UPI", "Small Business"],
+    levels: [4, 5],
     icon: "Mic",
   },
   {
@@ -309,6 +268,7 @@ const PORTFOLIO_META: PortfolioMeta[] = [
     tags: ["Deep Research", "Citations", "Presentations"],
     levels: [4, 5],
     icon: "FilePlus",
+    status: "Beta",
   },
   {
     vercelSlug: "facilityos-nvs",
@@ -319,6 +279,7 @@ const PORTFOLIO_META: PortfolioMeta[] = [
     tags: ["EdTech", "Operations", "Multi-Tenant", "Full Stack"],
     levels: [5],
     icon: "Building",
+    status: "Pilot",
   },
   {
     vercelSlug: "certforge",
@@ -331,15 +292,6 @@ const PORTFOLIO_META: PortfolioMeta[] = [
     levels: [5],
     icon: "ShieldCheck",
   },
-  {
-    vercelSlug: "masterclass-first-agent",
-    title: "First Agent Masterclass",
-    description:
-      "Hands-on course environment for building your first autonomous AI agent from scratch.",
-    tags: ["Training", "Agents", "Workshop"],
-    levels: [1, 4],
-    icon: "FileText",
-  },
 ];
 
 const metaBySlug = new Map(PORTFOLIO_META.map((m) => [m.vercelSlug, m]));
@@ -350,10 +302,11 @@ const urlBySlug = new Map(
     .map((p) => [p.slug, p.productionUrl as string]),
 );
 
-export function buildPortfolioProjects(): PortfolioProject[] {
+function buildProjects(inDevelopment: boolean): PortfolioProject[] {
   const projects: PortfolioProject[] = [];
 
   for (const meta of PORTFOLIO_META) {
+    if (Boolean(meta.status) !== inDevelopment) continue;
     const deployUrl = urlBySlug.get(meta.vercelSlug);
     if (!deployUrl) continue;
     const { vercelSlug: _, urlOverride, ...rest } = meta;
@@ -375,7 +328,11 @@ export function buildPortfolioProjects(): PortfolioProject[] {
   });
 }
 
-export const portfolioProjects = buildPortfolioProjects();
+/** Live products only — this is what the "Live Projects" count reports. */
+export const portfolioProjects = buildProjects(false);
+
+/** Waitlist, beta and pilot builds, shown in their own labelled section. */
+export const inDevelopmentProjects = buildProjects(true);
 
 /** Landing-page projects, in `HOMEPAGE_SLUGS` order, skipping any dropped deploy. */
 export function getHomepagePortfolio(): PortfolioProject[] {

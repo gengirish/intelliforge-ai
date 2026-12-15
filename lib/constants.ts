@@ -173,8 +173,8 @@ export const services: ServiceLevel[] = [
     icon: "Code",
     badge: "Apps",
     exampleProduct: {
-      name: "AgencyOS",
-      url: "https://agencyos.intelliforge.tech",
+      name: "CertForge",
+      url: "https://certforge.intelliforge.tech",
     },
     description:
       "Build real applications without traditional development constraints. Describe what you want, we architect, build, and ship it. From micro-SaaS tools to full dashboards — this level is creating the most income right now.",
@@ -301,6 +301,8 @@ export type PortfolioProject = {
   levels: number[];
   icon: string;
   featured?: boolean;
+  /** Set only for products still in development; shown as a badge. */
+  status?: "Waitlist" | "Beta" | "Pilot";
 };
 
 export type ProductizedService = {
