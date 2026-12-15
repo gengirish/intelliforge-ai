@@ -55,6 +55,7 @@ type PortfolioMeta = Omit<PortfolioProject, "url"> & {
  *   linkedin-post-generator: internal tool, linked from IntelliForge Learning
  *   gaas: a consulting page, not a product; linked from founder.intelliforge.tech
  *   buildwithaigiri (MVPLabs): a free programme, shown as a CTA on /portfolio
+ *   movemore: phased out 15 Dec 2026; production returned 503 after the audit
  *
  * An entry with `status` is shown under "In development" with that badge, not
  * in the live grid. "Live" means: own domain, core flow works without demo
@@ -82,16 +83,6 @@ const PORTFOLIO_META: PortfolioMeta[] = [
     levels: [4, 5],
     icon: "Brain",
     featured: true,
-  },
-  {
-    vercelSlug: "movemore",
-    title: "MoveMore",
-    description:
-      "Sports booking for Hyderabad — book courts, join pickup games, and enter tournaments in one place.",
-    tagline: "Book a court, find a game, join a tournament.",
-    tags: ["Sports", "Bookings", "Community", "Hyderabad"],
-    levels: [5],
-    icon: "Activity",
   },
   {
     vercelSlug: "interview-with-giri",
