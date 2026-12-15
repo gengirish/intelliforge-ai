@@ -8,7 +8,7 @@ import {
   whyIntelliforge,
 } from "./constants";
 import { faqs } from "./faqs";
-import { portfolioProjects } from "./portfolio";
+import { inDevelopmentProjects, portfolioProjects } from "./portfolio";
 import { absoluteUrl, siteRoutes } from "./routes";
 
 /** Company-level summary. The founder is named only in the site footer. */
@@ -51,6 +51,10 @@ export function buildLlmsTxt(): string {
     .map((project) => `- [${project.title}](${project.url}) — ${project.description}`)
     .join("\n");
 
+  const inDevelopment = inDevelopmentProjects
+    .map((project) => `- [${project.title}](${project.url}) (${project.status}) — ${project.description}`)
+    .join("\n");
+
   return `# ${siteConfig.name}
 
 > ${siteConfig.description}
@@ -69,9 +73,13 @@ ${prices}
 
 ${pages}
 
-## Portfolio
+## Portfolio (live products)
 
 ${portfolio}
+
+## In development (waitlist, beta or pilot — not yet generally available)
+
+${inDevelopment}
 
 ## Machine-readable resources
 
@@ -128,6 +136,17 @@ ${project.description}
 
 - URL: ${project.url}
 - Framework levels: ${project.levels.join(", ")}
+- Stack / tags: ${project.tags.join(", ")}`,
+    )
+    .join("\n\n");
+
+  const inDevelopmentSections = inDevelopmentProjects
+    .map(
+      (project) => `### ${project.title} (${project.status})
+${project.description}
+
+- URL: ${project.url}
+- Status: ${project.status} — not yet generally available
 - Stack / tags: ${project.tags.join(", ")}`,
     )
     .join("\n\n");
@@ -215,9 +234,15 @@ ${pricingSections}
 
 ---
 
-## Portfolio — live, openable projects
+## Portfolio — live products
 
 ${portfolioSections}
+
+---
+
+## In development
+
+${inDevelopmentSections}
 
 ---
 

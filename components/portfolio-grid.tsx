@@ -75,12 +75,15 @@ interface PortfolioGridProps {
   initialExpanded?: boolean;
   /** Home page version: numbered cards, no filters, three projects on phones. */
   compact?: boolean;
+  /** Show the level filter pills. Defaults to on, except in compact mode. */
+  filters?: boolean;
 }
 
 export function PortfolioGrid({
   projects,
   initialExpanded = false,
   compact = false,
+  filters = !compact,
 }: PortfolioGridProps) {
   const [expanded, setExpanded] = useState(initialExpanded);
   const [levelFilter, setLevelFilter] = useState<LevelFilter>("all");
@@ -105,7 +108,7 @@ export function PortfolioGrid({
 
   return (
     <>
-      {!compact && (
+      {filters && (
       <div
         className="mb-8 flex flex-wrap items-center justify-center gap-2"
         role="group"
@@ -157,10 +160,17 @@ export function PortfolioGrid({
                     <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-indigo to-violet transition-transform group-hover:scale-110">
                       <Icon className="h-6 w-6 text-on-accent" aria-hidden="true" />
                     </div>
-                    <ExternalLink
-                      className="h-4 w-4 text-subtle transition-colors group-hover:text-cyan"
-                      aria-hidden="true"
-                    />
+                    <div className="flex items-center gap-3">
+                      {project.status && (
+                        <span className="rounded-full border border-forge/40 bg-forge/10 px-2.5 py-0.5 text-xs font-semibold text-forge">
+                          {project.status}
+                        </span>
+                      )}
+                      <ExternalLink
+                        className="h-4 w-4 text-subtle transition-colors group-hover:text-cyan"
+                        aria-hidden="true"
+                      />
+                    </div>
                   </div>
 
                   {compact && (
